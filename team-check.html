@@ -9,10 +9,7 @@
 <meta property="og:description" content="12 Aussagen, 3 Minuten, kostenlos. Danach weißt du, wo euer größter Hebel liegt.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.ich-leaps.at/team-check">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 
 <link rel="alternate" hreflang="de" href="https://www.ich-leaps.at/team-check">
 <link rel="alternate" hreflang="en" href="https://www.ich-leaps.at/en/team-check">
@@ -50,8 +47,8 @@ main.tc .screen.on{display:block;animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.screen.on{animation:none}}
 
-main.tc .chip{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--s500);border-radius:100px;padding:6px 14px;color:var(--d2)}
-main.tc .chip.lime{background:var(--lime);color:var(--black);border-color:var(--lime)}
+main.tc .chip{color:var(--d2)}main.tc .chip::before{background:var(--lime)}
+main.tc .chip.lime{color:var(--black)}
 main.tc h1{font-weight:700;font-size:clamp(34px,6vw,60px);line-height:1.08;letter-spacing:-.02em;margin:22px 0 18px}
 main.tc h1 em,main.tc h2 em{font-style:normal;color:var(--lime)}
 main.tc h2{font-weight:700;font-size:clamp(24px,3.4vw,36px);line-height:1.15;letter-spacing:-.02em}
@@ -188,7 +185,7 @@ main.tc .restart{margin-top:40px}
 <nav>
   <div class="wrap">
     <div class="nav-in">
-      <a href="index.html" class="nav-logo"><img src="apple-touch-icon.png" alt="" class="nav-logo-icon"><span class="nav-logo-text">LE<span class="a">A</span>P</span></a>
+      <a href="index.html" class="nav-logo"><svg class="nav-logo-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M3.5 24.5C9.5 24 14 21.5 17.5 15.5L22.5 6.5" fill="none" stroke="#E9FF70" stroke-width="3.2" stroke-linecap="round"/><circle cx="23.2" cy="5.2" r="3.3" fill="#E9FF70"/></svg><span class="nav-logo-text">LE<span class="a">A</span>P</span></a>
       <ul class="nav-links">
         <li><a href="programme.html">Programme</a></li>
         <li><a href="workshop-kits.html" class="nav-hl">Workshop-Kits</a></li>

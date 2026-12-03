@@ -918,3 +918,10 @@ p,li,blockquote,figcaption,td,input,textarea,select{font-family:var(--body);}
 .miro-canvas video{display:block;width:100%;height:auto;aspect-ratio:32/15;background:#F4F4F2;}
 
 @media(max-width:600px){.miro-video ~ .miro-hint{display:none;}.miro-body:has(.miro-video) .miro-tools{display:none;}.miro-body:has(.miro-video){align-items:center;}}
+
+/* Team-Check-Karte im Hero: Label wie die übrigen Abschnitts-Labels */
+.tc-hero-eyebrow{background:none;border-radius:0;padding:0;color:var(--lime);font-family:var(--pp);font-size:10px;letter-spacing:0.16em;display:inline-flex;align-items:center;gap:10px;}
+.tc-hero-eyebrow::before{content:'';display:block;width:22px;height:1.5px;background:var(--lime);}
+@media(max-width:420px){.tc-hero-eyebrow{padding:0;}}
+.nav-logo-icon{height:22px;width:22px;}
+.tc-hero-h{font-family:var(--pp);}
