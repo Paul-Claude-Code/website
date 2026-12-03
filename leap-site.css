@@ -832,3 +832,16 @@ nav.scrolled .nav-in{height:52px;}
 .tc-hero-eyebrow,.tc-hero-meta{white-space:nowrap;}
 @media(max-width:880px){.home-hero-copy{padding-bottom:5vh;}.home-hero:has(.tc-hero) .home-hero-stats{display:none;}}
 @media(max-width:420px){.tc-hero-eyebrow{font-size:9px;letter-spacing:0.14em;padding:5px 10px;}.tc-hero-meta{font-size:11px;}.tc-hero-scale a{height:50px;font-size:18px;}}
+
+/* Neue Kits: Hinweisleiste + Hervorhebung */
+.kits-new-strip{display:flex;align-items:center;gap:14px;background:var(--black);color:var(--white);border-radius:6px;padding:14px 20px;margin:0 0 20px;font-size:14px;font-weight:400;text-decoration:none;transition:transform .2s;}
+.kits-new-strip:hover{transform:translateY(-2px);}
+.kits-new-strip strong{color:var(--lime);font-weight:600;}
+.kits-new-strip .kit-badge{margin-left:0;}
+.kits-new-strip .ar{margin-left:auto;color:var(--lime);}
+.kit-card.kit-new{background:var(--white);border:2px solid var(--black);position:relative;overflow:hidden;}
+.kit-card.kit-new::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--lime);}
+.kit-card.kit-new:hover{border-color:var(--black);}
+.kit-card.kit-new .kit-badge{background:var(--black);color:var(--lime);font-size:10px;padding:6px 12px;}
+.kit-card.kit-new .kit-btn{background:var(--black);color:var(--white);border-color:var(--black);}
+.kit-card.kit-new .kit-btn:hover{background:var(--lime);color:var(--black);}

@@ -116,6 +116,7 @@
     <span class="chip">Unsere Kits</span>
     <h2>Welches Problem willst du lösen?</h2>
     <p style="margin:14px 0 32px;font-size:14px;font-weight:400;color:var(--ink);">Nicht sicher? <a href="leadership-navigator.html" style="color:var(--black);font-weight:700;text-decoration:underline;" data-umami-event="navigator_einstieg_klick" data-umami-event-ort="workshop-kits">Der Leadership-Navigator zeigt dir zu deiner Situation die passende erste Antwort →</a></p>
+    <a href="#kit-growth-mindset" class="kits-new-strip" data-umami-event="kits_neu_strip"><span class="kit-badge">Neu</span><span>Zwei neue Kits im Regal: <strong>Growth Mindset im Team</strong> und <strong>Motivation &amp; Emotionen im Change</strong></span><span class="ar">↓</span></a>
     <div class="kits-grid">
 
       <div class="kit-card feat fu">
@@ -133,6 +134,40 @@
         </div>
         <div class="kit-outcome"><span class="ar">→</span>Das Team kennt sich danach wirklich — nicht nur beruflich.</div>
         <a href="kit-vertrauen.html" class="kit-btn" data-umami-event="kit_view_click" data-umami-event-kit="vertrauen">Zum Kit →</a>
+      </div>
+
+      <div class="kit-card kit-new fu" id="kit-growth-mindset" style="transition-delay:0.1s;">
+        <div class="kit-head">
+          <div class="kit-icon"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20v-8"/><path d="M12 12c0-3.5 2.5-6 6-6 0 3.5-2.5 6-6 6z"/><path d="M12 15c0-2.8-2-4.8-4.8-4.8 0 2.8 2 4.8 4.8 4.8z"/><path d="M8 20h8" stroke-linecap="round"/></svg></div>
+          <div class="kit-topic">Lernen</div>
+          <span class="kit-badge">Neu</span>
+        </div>
+        <h3>Growth Mindset im Team</h3>
+        <p class="kit-pain">„Das haben wir immer so gemacht.“ Neue Ideen werden abgewunken, bevor sie jemand ausprobiert hat, und Fehler versteckt man lieber, als darüber zu reden.</p>
+        <div class="kit-meta">
+          <span class="kit-tag kit-tag-lime">€490 netto</span>
+          <span class="kit-tag kit-tag-dark">2,5 Stunden</span>
+          <span class="kit-tag kit-tag-dark">4–20 Personen</span>
+        </div>
+        <div class="kit-outcome"><span class="ar">→</span>Das Team sammelt die eigenen Bremssätze und schreibt sie um. Bis zum nächsten Meeting probiert jede Person etwas Neues aus.</div>
+        <button type="button" class="kit-btn" onclick="openKommModal('growth-mindset','Growth Mindset im Team')" data-umami-event="kit_waitlist_open" data-umami-event-kit="growth-mindset">Neu – jetzt vormerken →</button>
+      </div>
+
+      <div class="kit-card kit-new fu" id="kit-motivation-emotionen" style="transition-delay:0.2s;">
+        <div class="kit-head">
+          <div class="kit-icon"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h3l2-5 4 10 2-5h7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="kit-topic">Veränderung</div>
+          <span class="kit-badge">Neu</span>
+        </div>
+        <h3>Motivation &amp; Emotionen im Change</h3>
+        <p class="kit-pain">Die dritte Umstrukturierung in zwei Jahren. Im Meeting nicken alle, in der Kaffeeküche wird geschimpft, und manche haben innerlich schon abgeschaltet.</p>
+        <div class="kit-meta">
+          <span class="kit-tag kit-tag-lime">€490 netto</span>
+          <span class="kit-tag kit-tag-dark">2,5 Stunden</span>
+          <span class="kit-tag kit-tag-dark">4–20 Personen</span>
+        </div>
+        <div class="kit-outcome"><span class="ar">→</span>Ihr redet offen darüber, wo jede Person in der Veränderung steht, und legt zwei, drei Maßnahmen fest, die ihr selbst in der Hand habt.</div>
+        <button type="button" class="kit-btn" onclick="openKommModal('motivation-emotionen','Motivation &amp; Emotionen im Change')" data-umami-event="kit_waitlist_open" data-umami-event-kit="motivation-emotionen">Neu – jetzt vormerken →</button>
       </div>
 
       <div class="kit-card fu" style="transition-delay:0.1s;">
@@ -243,7 +278,7 @@
       </div>
     </div>
     <div class="f-bottom">
-      <p class="f-copy">© <span id="copy-year">2025</span> LEAP e.U. · Schau doch auf einen Sprung vorbei!</p>
+      <p class="f-copy">© <span id="copy-year">2026</span> LEAP e.U. · Schau doch auf einen Sprung vorbei!</p>
       <div class="f-legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
     </div>
   </div>
@@ -255,7 +290,7 @@
     <button class="modal-close" onclick="closeKommModal()">×</button>
     <div id="komm-mform">
       <h3>Bald verfügbar</h3>
-      <p>Trag dich kurz ein — wir sagen dir Bescheid, sobald das Kit „Kommunikation &amp; Klarheit“ startet.</p>
+      <p>Trag dich kurz ein, dann sagen wir dir Bescheid, sobald das Kit „<span id="komm-mkit">Kommunikation &amp; Klarheit</span>“ startet.</p>
       <div class="mform">
         <input type="text" id="komm-mname" placeholder="Dein Vorname" autocomplete="given-name">
         <input type="email" id="komm-memail" placeholder="Deine E-Mail-Adresse" autocomplete="email">
@@ -275,7 +310,12 @@
 
 <script src="site.js"></script>
 <script>
-window.openKommModal = function(){
+var waitKit = 'kommunikation';
+window.openKommModal = function(kit, label){
+  waitKit = kit || 'kommunikation';
+  document.getElementById('komm-mkit').innerHTML = label || 'Kommunikation &amp; Klarheit';
+  document.getElementById('komm-mform').style.display = '';
+  document.getElementById('komm-msuccess').style.display = 'none';
   document.getElementById('komm-modal').classList.add('op');
   document.body.style.overflow = 'hidden';
   setTimeout(function(){ var n = document.getElementById('komm-mname'); if (n) n.focus(); }, 100);
@@ -299,7 +339,7 @@ window.submitKommModal = function(){
   fetch('send-waitlist.php', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name: n, email: em, kit: 'kommunikation', website: document.getElementById('komm-mwebsite').value })
+    body: JSON.stringify({ name: n, email: em, kit: waitKit, website: document.getElementById('komm-mwebsite').value })
   }).then(function(res){ return res.json().then(function(data){ return {ok:res.ok, data:data}; }); })
     .then(function(r){
       if (!r.ok || !r.data.ok) { throw new Error((r.data && r.data.message) || 'Fehler beim Senden.'); }
