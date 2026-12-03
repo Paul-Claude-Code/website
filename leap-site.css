@@ -845,3 +845,22 @@ nav.scrolled .nav-in{height:52px;}
 .kit-card.kit-new .kit-badge{background:var(--black);color:var(--lime);font-size:10px;padding:6px 12px;}
 .kit-card.kit-new .kit-btn{background:var(--black);color:var(--white);border-color:var(--black);}
 .kit-card.kit-new .kit-btn:hover{background:var(--lime);color:var(--black);}
+
+/* Kundenleiste */
+.clients{margin-top:48px;padding-top:30px;border-top:1px solid var(--border);}
+.clients-dark{border-top-color:var(--bd-dk);}
+.clients-lbl{font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray);margin:0 0 14px;}
+.clients-dark .clients-lbl{color:rgba(255,255,255,0.5);}
+.clients-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 26px;}
+.clients-list li{font-family:var(--pp);font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-0.01em;}
+.clients-dark .clients-list li{color:rgba(255,255,255,0.82);}
+
+/* Stimmen */
+.quotes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media(max-width:900px){.quotes-grid{grid-template-columns:1fr;}}
+.qcard{margin:0;background:var(--white);border:1px solid var(--border);border-radius:6px;padding:30px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;}
+.qcard blockquote{margin:0;font-size:16px;font-weight:400;line-height:1.65;color:var(--black);}
+.qcard blockquote::before{content:"\201E";display:block;font-family:var(--pp);font-size:44px;font-weight:700;line-height:0.6;color:var(--black);margin-bottom:14px;}
+.qcard figcaption{border-top:1px solid var(--border);padding-top:16px;display:flex;flex-direction:column;gap:3px;}
+.qcard figcaption strong{font-size:14px;font-weight:700;color:var(--black);}
+.qcard figcaption span{font-size:12px;color:var(--gray);}
