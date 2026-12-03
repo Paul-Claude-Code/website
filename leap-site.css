@@ -811,7 +811,7 @@ nav.scrolled .nav-in{height:52px;}
 /* Menü mit Team-Check: bei mittleren Breiten enger, darunter Burger-Menü */
 .nav-cta{white-space:nowrap;}
 @media(max-width:1360px){.nav-links{gap:16px;}.nav-in{gap:16px;}.nav-right{gap:16px;}}
-@media(max-width:1200px){.nav-links a .nav-badge{display:none;}.nav-links li:first-child{display:none;}}
+@media(max-width:1200px){.nav-links a .nav-badge{display:none;}}
 @media(max-width:1080px){.nav-links{display:none;}.nav-burger{display:flex;}}
 
 /* Team-Check-Karte im Startseiten-Hero */
@@ -864,3 +864,16 @@ nav.scrolled .nav-in{height:52px;}
 .qcard figcaption{border-top:1px solid var(--border);padding-top:16px;display:flex;flex-direction:column;gap:3px;}
 .qcard figcaption strong{font-size:14px;font-weight:700;color:var(--black);}
 .qcard figcaption span{font-size:12px;color:var(--gray);}
+
+/* Phase 2: Ansatz, Kit-Hinweis, Teamfotos */
+.approach{align-items:start;}
+.approach-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;}
+.approach-list li{display:flex;gap:20px;padding:22px 0;border-top:1px solid var(--border);}
+.approach-list li:last-child{border-bottom:1px solid var(--border);}
+.approach-list .ap-n{font-family:var(--pp);font-size:13px;font-weight:700;color:var(--gray);padding-top:3px;min-width:22px;}
+.approach-list h3{font-family:var(--pp);font-size:18px;font-weight:700;color:var(--black);margin:0 0 6px;}
+.approach-list p{font-size:15px;line-height:1.65;color:var(--ink);margin:0;}
+.kits-note{font-size:14px;color:var(--gray);margin:-24px 0 28px;max-width:640px;}
+.home-hero-cta .btn{min-width:210px;justify-content:center;}
+.team-card .avatar img{filter:grayscale(1) contrast(1.05);}
+.team-card:hover .avatar img{filter:grayscale(0) contrast(1);}
