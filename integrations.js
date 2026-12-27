@@ -55,6 +55,10 @@ window.LEAP_INTEGRATIONS = {
       cancel: 'Abbrechen',
       fallbackKit: 'dein Workshop-Kit',
       contactPage: 'kontakt.html',
+      bookingTitle: 'Termin buchen',
+      close: 'Schließen',
+      writeInstead: 'Lieber schreiben?',
+      toForm: 'Zum Kontaktformular',
       kits: { vertrauen: 'Vertrauen aufbauen', rollen: 'Rollen & Verantwortung', feedback: 'Feedback' }
     },
     en: {
@@ -65,6 +69,10 @@ window.LEAP_INTEGRATIONS = {
       cancel: 'Cancel',
       fallbackKit: 'your workshop kit',
       contactPage: 'contact.html',
+      bookingTitle: 'Book a call',
+      close: 'Close',
+      writeInstead: 'Prefer to write?',
+      toForm: 'Go to the contact form',
       kits: { vertrauen: 'Building Trust', rollen: 'Roles & Responsibility', feedback: 'Feedback' }
     }
   }[LANG];
@@ -165,6 +173,45 @@ window.LEAP_INTEGRATIONS = {
     var modal = document.getElementById('booking-modal');
     if(modal){ modal.classList.remove('op'); document.body.style.overflow=''; }
   };
+
+  /* ---------- „Gespräch buchen“ öffnet auf jeder Seite direkt den Kalender ----------
+     Gilt für alle Links zur Kontaktseite mit einem dieser Texte. Ohne JavaScript
+     oder ohne Kalender-Link führen sie wie bisher zum Kontaktformular. */
+  var BOOK_LABELS = /^(Gespräch buchen|Erstgespräch vereinbaren|Book a call|Book an intro call)\s*→?$/;
+
+  function ensureBookingModal(){
+    if(document.getElementById('booking-modal')) return;
+    var wrap = document.createElement('div');
+    wrap.innerHTML =
+      '<div class="modal-ov" id="booking-modal" role="dialog" aria-modal="true" aria-label="' + T.bookingTitle + '" onclick="if(event.target===this) closeBookingModal()">' +
+        '<div class="modal" style="max-width:640px;padding:0;overflow:hidden;">' +
+          '<button class="modal-close" onclick="closeBookingModal()" style="z-index:2;" aria-label="' + T.close + '">×</button>' +
+          '<iframe id="booking-frame" title="' + T.bookingTitle + '" style="width:100%;height:min(600px,calc(100vh - 130px));border:0;display:block;" src="about:blank"></iframe>' +
+          '<p style="margin:0;padding:12px 20px;border-top:1px solid var(--border);font-size:13px;text-align:center;">' + T.writeInstead + ' <a id="booking-form-link" style="color:var(--black);text-decoration:underline;">' + T.toForm + '</a></p>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(wrap.firstElementChild);
+  }
+
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') window.closeBookingModal(); });
+
+  // Auf window in der Capture-Phase: läuft vor Umami, das bei Links mit
+  // data-umami-event sonst selbst auf die Kontaktseite weiterleitet.
+  window.addEventListener('click', function(e){
+    if(e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if(!link || !/(^|\/)(kontakt|contact)\.html(\?|$)/.test(link.getAttribute('href'))) return;
+    if(!BOOK_LABELS.test(link.textContent.replace(/\s+/g,' ').trim())) return;
+    if(!window.LEAP_INTEGRATIONS.brevo.meetingsUrl) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    try{ if(window.umami) window.umami.track(link.getAttribute('data-umami-event') || 'gespraech_buchen', {ziel:'kalender'}); }catch(err){}
+    ensureBookingModal();
+    var formLink = document.getElementById('booking-form-link');
+    if(formLink) formLink.href = link.href;
+    var thema = new URL(link.href).searchParams.get('thema');
+    window.leapBookCall(thema || 'allgemein');
+  }, true);
 
   /* ---------- Umami: Analytics (bleibt inaktiv bis enabled:true) ---------- */
   var u = window.LEAP_INTEGRATIONS.umami;
