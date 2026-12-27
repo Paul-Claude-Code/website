@@ -925,3 +925,18 @@ p,li,blockquote,figcaption,td,input,textarea,select{font-family:var(--body);}
 @media(max-width:420px){.tc-hero-eyebrow{padding:0;}}
 .nav-logo-icon{height:22px;width:22px;}
 .tc-hero-h{font-family:var(--pp);}
+
+/* Handy: Kopfzeile und Startseiten-Hero bleiben innerhalb der Bildschirmbreite */
+@media(max-width:880px){.home-hero-grid{grid-template-columns:minmax(0,1fr);}}
+.sch-desc{min-width:0;}
+@media(max-width:420px){
+  .how-grid{grid-template-columns:1fr;}
+  .nav-in,.nav-right{gap:10px;}
+  .nav-cta{padding:9px 12px;letter-spacing:0.02em;}
+}
+@media(max-width:380px){
+  .nav-cta{font-size:11px;padding:9px 10px;}
+  .nav-back{font-size:12px;}
+}
+@media(max-width:340px){.nav-lang{display:none;}}
+@media(max-width:420px){.sch-item{grid-template-columns:1fr;gap:4px;}}
